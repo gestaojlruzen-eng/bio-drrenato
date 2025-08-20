@@ -1,5 +1,3 @@
-<!-- Bio Personalizada do Dr. Renato -->
-
 <!DOCTYPE html>
 <html lang="pt-br">
 <head>
@@ -20,21 +18,22 @@
     }
     * { box-sizing: border-box; }
     html, body {
-      margin: 0; padding: 0;
-      padding-top: 50px;
-      padding-bottom: 50px;
-      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji';
+      margin: 0; 
+      padding: 0;
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
       color: var(--text);
       background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0)) no-repeat, var(--bg);
-      min-height: 100%;
+      min-height: 100vh;
     }
     .wrap {
       max-width: 760px;
       margin: 0 auto;
-      padding: 32px 20px 80px;
+      padding: 80px 20px;
       display: flex;
       flex-direction: column;
       align-items: center;
+      min-height: 100vh;
+      justify-content: center;
     }
     .card {
       position: relative;
@@ -46,48 +45,71 @@
       display: grid;
       place-items: center;
       text-align: center;
+      margin-top: 60px;
     }
     .avatar {
-      width: 144px; height: 144px;
+      width: 144px; 
+      height: 144px;
       border-radius: 50%;
       overflow: hidden;
       border: 8px solid var(--card);
       box-shadow: 0 10px 24px rgba(0,0,0,.12);
       position: absolute;
       top: -72px;
-      transform: translateY(-30%);
-      background: #ddd;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 48px;
+      font-weight: 700;
     }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; }
-    .spacer { height: 48px; }
+    .avatar img { 
+      width: 100%; 
+      height: 100%; 
+      object-fit: cover; 
+    }
+    .spacer { 
+      height: 48px; 
+    }
     h1 {
       margin: 8px 0 6px;
       font-size: clamp(28px, 5.4vw, 44px);
       line-height: 1.1;
       letter-spacing: -0.02em;
+      font-weight: 700;
     }
     .role {
       font-size: clamp(16px, 2.8vw, 22px);
       color: var(--muted);
       font-weight: 600;
+      margin-bottom: 8px;
     }
     .divider {
-      width: 56px; height: 3px; background: #222; opacity:.12; border-radius: 2px; margin: 16px auto 12px;
+      width: 56px; 
+      height: 3px; 
+      background: #222; 
+      opacity: 0.12; 
+      border-radius: 2px; 
+      margin: 16px auto 20px;
     }
     .bio {
       font-size: clamp(15px, 2.6vw, 18px);
       color: #3f3f3f;
       max-width: 540px;
       margin: 0 auto 8px;
+      line-height: 1.5;
     }
     .links {
       width: 100%;
-      margin-top: clamp(14px, 3vw, 22px);
+      margin-top: clamp(20px, 3vw, 28px);
       display: grid;
       gap: 16px;
     }
     .btn {
-      display: grid; place-items: center;
+      display: flex; 
+      align-items: center;
+      justify-content: center;
       width: 100%;
       padding: 18px 20px;
       background: var(--btn);
@@ -95,78 +117,124 @@
       text-decoration: none;
       border-radius: var(--radius);
       font-weight: 700;
-      letter-spacing: .18em;
+      font-size: 15px;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
-      transition: transform .06s ease, box-shadow .2s ease, background .2s ease;
+      transition: all 0.2s ease;
       box-shadow: 0 8px 18px rgba(0,0,0,.18);
+      border: none;
+      cursor: pointer;
     }
-    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,.22); }
-    .btn:active { transform: translateY(0px) scale(.99); }
+    .btn:hover { 
+      transform: translateY(-2px); 
+      box-shadow: 0 12px 24px rgba(0,0,0,.22); 
+    }
+    .btn:active { 
+      transform: translateY(0px) scale(0.99); 
+    }
     .btn.accent {
-      background: #111;
+      background: var(--accent);
       position: relative;
       isolation: isolate;
     }
-    /* Subtle highlight for the "podcast hoje" */
-    .pulse::after {
+    .btn.accent:hover {
+      background: #3730a3;
+    }
+    /* Animação sutil para o botão do podcast */
+    .pulse::before {
       content: "";
       position: absolute;
-      inset: 0;
+      inset: -2px;
       border-radius: inherit;
-      box-shadow: 0 0 0 0 rgba(79,70,229,.45);
-      animation: pulse 1.8s infinite;
+      background: linear-gradient(45deg, var(--accent), #7c3aed);
       z-index: -1;
+      animation: pulse 2s infinite;
     }
     @keyframes pulse {
-      0% { box-shadow: 0 0 0 0 rgba(79,70,229,.45); }
-      70% { box-shadow: 0 0 0 16px rgba(79,70,229,0); }
-      100% { box-shadow: 0 0 0 0 rgba(79,70,229,0); }
+      0%, 100% { opacity: 0.7; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.02); }
     }
     .footer {
-      margin-top: 28px;
+      margin-top: 32px;
       font-size: 14px;
       color: #6b7280;
+      text-align: center;
     }
-    .handle { color:#111; font-weight:700; }
-    /* Small print note area */
+    .handle { 
+      color: #111; 
+      font-weight: 700; 
+      display: block;
+      margin-bottom: 8px;
+    }
     .note {
-      font-size: 12px; color:#868686; margin-top: 12px;
+      font-size: 12px; 
+      color: #868686; 
+      font-style: italic;
+    }
+    .note code {
+      background: #f3f4f6;
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-size: 11px;
+      color: #374151;
+    }
+
+    /* Responsividade melhorada */
+    @media (max-width: 480px) {
+      .wrap {
+        padding: 60px 16px;
+      }
+      .card {
+        margin-top: 50px;
+        padding: 24px 20px 32px;
+      }
+      .avatar {
+        width: 120px;
+        height: 120px;
+        top: -60px;
+        font-size: 40px;
+      }
+      .spacer {
+        height: 36px;
+      }
+      .btn {
+        padding: 16px 18px;
+        font-size: 14px;
+      }
     }
   </style>
 </head>
 <body>
   <main class="wrap">
     <section class="card">
-      <div class="avatar" aria-hidden="true">
-        <img src="data:image/jpeg;base64,{avatar_b64}" alt="Foto do Dr. Renato Pereira">
+      <div class="avatar" aria-label="Avatar do Dr. Leonardo Pereira">
+        <img src="data:image/jpeg;base64,SEU_CODIGO_BASE64_AQUI" alt="Foto do Dr. Leonardo Pereira">
       </div>
       <div class="spacer"></div>
       <h1>Dr. Renato Pereira</h1>
-      <div class="role">Ortopedista &mdash; Cirurgia do Quadril</div>
+      <div class="role">Ortopedista — Cirurgia do Quadril</div>
       <div class="divider" role="presentation"></div>
       <p class="bio">
         Atendimento dedicado ao tratamento de dores no quadril, artrose e prótese de quadril. Foco em devolver mobilidade e qualidade de vida com avaliação cuidadosa e abordagem moderna.
       </p>
       <div class="links">
-        <!-- Substitua os href pelos seus links reais (WhatsApp, site, agenda, etc.) -->
-        <a class="btn" href="#" aria-label="Agendar consulta com o Dr. Renato">Agendar consulta</a>
-        <a class="btn" href="#" aria-label="Marcar uma avaliação com o Dr. Renato">Marcar uma avaliação</a>
+        <a class="btn" href="https://wa.me/5511999999999" aria-label="Agendar consulta com o Dr. Renato via WhatsApp" target="_blank" rel="noopener">
+          Agendar consulta
+        </a>
+        <a class="btn" href="#" aria-label="Marcar uma avaliação com o Dr. Renato">
+          Marcar uma avaliação
+        </a>
         <a class="btn accent pulse" href="#" aria-label="Assistir podcast hoje às 21h">
-          Assistir podcast hoje, às 21h
+          🎙️ Podcast hoje, às 21h
         </a>
       </div>
       <div class="footer">
         <span class="handle">@dr.renato.quadril</span>
-        <div class="note">Dica: edite os links nos atributos <code>href</code> acima.</div>
+        <div class="note">
+          Para personalizar, edite os links nos atributos <code>href</code> dos botões acima.
+        </div>
       </div>
     </section>
   </main>
 </body>
 </html>
-"""
-
-out_path = '/mnt/data/bio-dr-renato.html'
-with open(out_path, 'w', encoding='utf-8') as f:
-    f.write(html)
-
-out_path
