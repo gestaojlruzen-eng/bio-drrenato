@@ -1,0 +1,172 @@
+<!-- Bio Personalizada do Dr. Renato -->
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dr. Renato Pereira — Bio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #EFEAE6;
+      --card: #ffffff;
+      --text: #121212;
+      --muted: #5c5c5c;
+      --btn: #1f1f1f;
+      --btnText: #ffffff;
+      --accent: #4f46e5;
+      --radius: 28px;
+    }
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      font-family: 'Inter', system-ui, -apple-system, Segoe UI, Roboto, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji';
+      color: var(--text);
+      background: linear-gradient(180deg, rgba(0,0,0,0.06), rgba(0,0,0,0)) no-repeat, var(--bg);
+      min-height: 100%;
+    }
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 32px 20px 80px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .card {
+      position: relative;
+      width: 100%;
+      background: var(--card);
+      border-radius: clamp(24px, 3.2vw, 36px);
+      padding: clamp(28px, 4vw, 44px);
+      box-shadow: 0 40px 80px rgba(0,0,0,.08);
+      display: grid;
+      place-items: center;
+      text-align: center;
+    }
+    .avatar {
+      width: 144px; height: 144px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 8px solid var(--card);
+      box-shadow: 0 10px 24px rgba(0,0,0,.12);
+      position: absolute;
+      top: -72px;
+      transform: translateY(-30%);
+      background: #ddd;
+    }
+    .avatar img { width: 100%; height: 100%; object-fit: cover; }
+    .spacer { height: 48px; }
+    h1 {
+      margin: 8px 0 6px;
+      font-size: clamp(28px, 5.4vw, 44px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .role {
+      font-size: clamp(16px, 2.8vw, 22px);
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .divider {
+      width: 56px; height: 3px; background: #222; opacity:.12; border-radius: 2px; margin: 16px auto 12px;
+    }
+    .bio {
+      font-size: clamp(15px, 2.6vw, 18px);
+      color: #3f3f3f;
+      max-width: 540px;
+      margin: 0 auto 8px;
+    }
+    .links {
+      width: 100%;
+      margin-top: clamp(14px, 3vw, 22px);
+      display: grid;
+      gap: 16px;
+    }
+    .btn {
+      display: grid; place-items: center;
+      width: 100%;
+      padding: 18px 20px;
+      background: var(--btn);
+      color: var(--btnText);
+      text-decoration: none;
+      border-radius: var(--radius);
+      font-weight: 700;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      transition: transform .06s ease, box-shadow .2s ease, background .2s ease;
+      box-shadow: 0 8px 18px rgba(0,0,0,.18);
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 24px rgba(0,0,0,.22); }
+    .btn:active { transform: translateY(0px) scale(.99); }
+    .btn.accent {
+      background: #111;
+      position: relative;
+      isolation: isolate;
+    }
+    /* Subtle highlight for the "podcast hoje" */
+    .pulse::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      box-shadow: 0 0 0 0 rgba(79,70,229,.45);
+      animation: pulse 1.8s infinite;
+      z-index: -1;
+    }
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(79,70,229,.45); }
+      70% { box-shadow: 0 0 0 16px rgba(79,70,229,0); }
+      100% { box-shadow: 0 0 0 0 rgba(79,70,229,0); }
+    }
+    .footer {
+      margin-top: 28px;
+      font-size: 14px;
+      color: #6b7280;
+    }
+    .handle { color:#111; font-weight:700; }
+    /* Small print note area */
+    .note {
+      font-size: 12px; color:#868686; margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="avatar" aria-hidden="true">
+        <img src="data:image/jpeg;base64,{avatar_b64}" alt="Foto do Dr. Renato Pereira">
+      </div>
+      <div class="spacer"></div>
+      <h1>Dr. Renato Pereira</h1>
+      <div class="role">Ortopedista &mdash; Cirurgia do Quadril</div>
+      <div class="divider" role="presentation"></div>
+      <p class="bio">
+        Atendimento dedicado ao tratamento de dores no quadril, artrose e prótese de quadril. Foco em devolver mobilidade e qualidade de vida com avaliação cuidadosa e abordagem moderna.
+      </p>
+      <div class="links">
+        <!-- Substitua os href pelos seus links reais (WhatsApp, site, agenda, etc.) -->
+        <a class="btn" href="#" aria-label="Agendar consulta com o Dr. Renato">Agendar consulta</a>
+        <a class="btn" href="#" aria-label="Marcar uma avaliação com o Dr. Renato">Marcar uma avaliação</a>
+        <a class="btn accent pulse" href="#" aria-label="Assistir podcast hoje às 21h">
+          Assistir podcast hoje, às 21h
+        </a>
+      </div>
+      <div class="footer">
+        <span class="handle">@dr.renato.quadril</span>
+        <div class="note">Dica: edite os links nos atributos <code>href</code> acima.</div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+"""
+
+out_path = '/mnt/data/bio-dr-renato.html'
+with open(out_path, 'w', encoding='utf-8') as f:
+    f.write(html)
+
+out_path
